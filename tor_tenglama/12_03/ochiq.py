@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+
 Nx = 20
 Ny = 21
 
@@ -18,9 +20,13 @@ i = j = k = ny1 = N = n_cheg = 0
 diff = 0.0
 conv_y = 0.0
 
+# x = 10, 20, 30, 40, 50, 60, 70 uchun grafik ma'lumotlari
+grafik_x = []
+grafik_u = []
+
 f = open('tezlik.txt', 'w')
 
-Re = 1500
+Re = 600
 ny1 = Ny - 1
 N = 100
 hx = 0.005
@@ -59,30 +65,43 @@ for k in range(1, 15001):
         UX[j - 1] = u2[j - 1] - u1[j - 1]
         v2[j] = v2[j - 1] - 0.5 * (hy / hx) * (UX[j] - UX[j - 1])
 
-    # print(f" x= {x:4.2f} chegara= {n_cheg}")
-    # for j in range(0, N + 1): print(f"{u2[j]:.5f} ", end="")
-    # input()
-
     # chegarani topish
     for j in range(1, N + 1):
         if u2[j] > 0.011:
             n_cheg = n_cheg + 1
         else:
             break
+
     x = x + hx
+
+    if k % 2000 == 0:
+        grafik_x.append(int(round(x)))
+        grafik_u.append(u2[0:N + 1].copy())
+
     if k % 100 == 0:
         print(f" x= {x:4.2f} chegara= {n_cheg}")
         f.write(f" x= {x:4.2f} chegara= {n_cheg}\n")
         for j in range(0, N + 1):
             f.write(f"{u2[j]:.5f} ")
-        f.write("\n")  # input()
-    # for j in range(0, N + 1): print(f"{u2[j]:.3f} ", end=""); print()
-    # for j in range(0, N + 1): print(f"{v2[j]:.3f} ", end=""); print()
+        f.write("\n")
+
     n_cheg = 0
-    # for j in range(0, N + 1): print(f"{v2[j]:.3f} ", end="")
+
     # almashtirish
     for j in range(0, N + 1):
         u1[j] = u2[j]
         v1[j] = v2[j]
-    # input()
+
 f.close()
+y_vals = [j * hy for j in range(0, N + 1)]
+ranglar = ['blue', 'green', 'red', 'purple', 'orange', 'brown', 'black']
+
+for idx in range(len(grafik_x)):
+    plt.plot(y_vals, grafik_u[idx], color=ranglar[idx], label=f"x = {grafik_x[idx]}")
+
+plt.title("Tezlik profili (x = 10, 20, 30, 40, 50, 60, 70)", fontsize=14)
+plt.xlabel("y", fontsize=12)
+plt.ylabel("u", fontsize=12)
+plt.grid(True)
+plt.legend()
+plt.show()
