@@ -1,0 +1,56 @@
+# ************* canalda izotermik oqim **********
+N=351
+u1 = [0.0] * N
+u2 = [0.0] * N
+us = [0.0] * N
+v1 = [0.0] * N
+v2 = [0.0] * N
+vs = [0.0] * N
+alfa = [0.0] * N
+beta = [0.0] * N
+
+nx = 0
+bm = 0.0
+imp = 0.0
+ita = 0
+
+f = open('tezlik.txt', 'w')
+
+# *********** boshlangich malumot
+ny = 51
+dx = 0.01
+ny1 = ny - 1
+dy = 1.0 / ny1
+dyx = dy / dx
+x = 0.0
+i = 0
+Re = 500.0
+
+for j in range(1, ny1 + 1):
+    v1[j] = 0.0
+    u2[j] = 1.0
+    u1[j] = 1.0
+    v2[j] = 0.0
+
+u1[ny] = 0.0
+u2[ny] = 0.0
+v1[ny] = 0.0
+v2[ny] = 0.0
+
+alfa[1] = 1.0
+beta[1] = 0.0
+v2[1] = 0.0
+
+print(f"dx= {dx:5.2f} dy= {dy:5.2f} bz= {bm:7.5f}")
+input()
+
+# Canalda kiritilaetgan yangilik **********
+ny1 = ny - 1
+for j in range(1, ny + 1):
+    print(f"{u2[j]:3.1f} ", end="")
+print()
+
+for j in range(1, ny + 1):
+    print(f"{v2[j]:3.1f} ", end="")
+input()
+print()

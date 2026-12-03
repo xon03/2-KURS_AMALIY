@@ -1,0 +1,54 @@
+Nx = 20
+Ny = 21
+L = 0.0
+H = 0.0
+Re = 0.0
+hx = 0.0
+hy = 0.0
+x = 0.0  # x o'qi bo'yicha qancha yurgan
+u1 = [0.0] * 121
+v1 = [0.0] * 121
+u2 = [0.0] * 121
+v2 = [0.0] * 121
+UX = [0.0] * 121
+i = j = k = ny1 = N = n_cheg = 0
+diff = 0.0
+conv_y = 0.0
+f = open('tezlik.txt', 'w')
+Re = 1500
+ny1 = Ny - 1
+N = 100
+hx = 0.005
+hy = 0.05
+# u1[Ny] = 0; u2[Ny] = 0
+for j in range(0, ny1 + 1):
+    u1[j] = 1.0
+    v1[j] = 0.0
+
+for j in range(Ny, N + 1):
+    u1[j] = 0.01
+    u2[j] = u1[j]
+    v1[j] = 0.0
+
+for j in range(0, N + 1):
+    print(f"{u1[j]:.2f} ", end="")
+
+input()
+
+u2[0] = u1[0] + (hx / u1[0]) * (u1[1] - u1[0]) / (Re * hy * hy)
+
+for j in range(1, N):
+    u2[j] = (
+        u1[j] * u1[j]
+        - (hx / hy) * v1[j] * (u1[j + 1] - u1[j])
+        + (hx / (Re * hy * hy)) * (u1[j + 1] - 2 * u1[j] + u1[j - 1])
+    ) / u1[j]
+n_cheg = 0
+for j in range(1, N):
+    UX[j] = u2[j] - u1[j]
+    UX[j - 1] = u2[j - 1] - u1[j - 1]
+    v2[j] = v2[j - 1] - 0.5 * (hy / hx) * (UX[j] - UX[j - 1])
+print(f" x= {x:4.2f} chegara= {n_cheg}")
+for j in range(0, N + 1):
+    print(f"{u2[j]:.5f} ", end="")
+input()
